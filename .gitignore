@@ -32,3 +32,13 @@ desktop.ini
 *.tmp
 *.bak
 .env
+
+# Vivado-generated build output for the PYNQ-Z2 hardware project
+hardware/pynq_z2/PYNQ_Z2_Test_New/.Xil/
+hardware/pynq_z2/PYNQ_Z2_Test_New/*.cache/
+hardware/pynq_z2/PYNQ_Z2_Test_New/*.runs/
+hardware/pynq_z2/PYNQ_Z2_Test_New/*.hw/
+hardware/pynq_z2/PYNQ_Z2_Test_New/*.sim/
+hardware/pynq_z2/PYNQ_Z2_Test_New/*.ip_user_files/
+hardware/pynq_z2/PYNQ_Z2_Test_New/pynq_app/hls/build/
+hardware/pynq_z2/PYNQ_Z2_Test_New/pynq_app/hls/build_final/

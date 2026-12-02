@@ -1,0 +1,469 @@
+
+
+================================================================
+== Synthesis Summary Report of 'e51_pixel_core'
+================================================================
++ General Information: 
+    * Date:           Tue Nov 17 14:23:39 2026
+    * Version:        2025.2 (Build 6295257 on Nov 12 2025)
+    * Project:        build_final
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
+* Performance & Resource Estimates: 
++---------------------------------------------+--------+---------------------+----------+---------+------+----------+---------+-----+-------+--------+---------+-------------+-------------+-----+
+|                   Modules                   |  Issue |                     | Iteration|         | Trip |          |    Latency    |       |        |         |             |             |     |
+|                   & Loops                   |  Type  |    Violation Type   |  Latency | Interval| Count| Pipelined| (cycles)| (ns)| Slack |  BRAM  |   DSP   |      FF     |     LUT     | URAM|
++---------------------------------------------+--------+---------------------+----------+---------+------+----------+---------+-----+-------+--------+---------+-------------+-------------+-----+
+|+ e51_pixel_core                             |  Timing|                    -|         -|        -|     -|        no|        -|    -|  -0.00|  4 (1%)|  20 (9%)|  13356 (12%)|  12093 (22%)|    -|
+| + e51_pixel_core_Pipeline_VITIS_LOOP_123_2  |  Timing|                    -|         -|        -|     -|       yes|        -|    -|  -0.00|       -|  2 (~0%)|    3437 (3%)|    3145 (5%)|    -|
+|  o VITIS_LOOP_123_2                         |      II|  Resource Limitation|        91|        7|     -|       yes|        -|    -|   8.80|       -|        -|            -|            -|    -|
+| + e51_pixel_core_Pipeline_VITIS_LOOP_55_1   |  Timing|                    -|         -|        -|     -|       yes|        -|    -|  -0.00|       -|   3 (1%)|    6242 (5%)|    3970 (7%)|    -|
+|  o VITIS_LOOP_55_1                          |      II|  Resource Limitation|        94|        4|     -|       yes|        -|    -|   8.80|       -|        -|            -|            -|    -|
++---------------------------------------------+--------+---------------------+----------+---------+------+----------+---------+-----+-------+--------+---------+-------------+-------------+-----+
+    II Violation Information: docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-880.html
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface  | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|            |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem | READ_WRITE | 32 -> 32   | 64            | 0       | slave  | 0        | 0         | 64           | 64           | 16          | 16          | BRAM=4            |
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 8             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+-------------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register          | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+-------------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL              | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER              | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER            | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR            | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_control | rgb_1             | 0x10   | 32    | W      | Data signal of rgb               |                                                                      |
+| s_axi_control | rgb_2             | 0x14   | 32    | W      | Data signal of rgb               |                                                                      |
+| s_axi_control | atmospheric_map_1 | 0x1c   | 32    | W      | Data signal of atmospheric_map   |                                                                      |
+| s_axi_control | atmospheric_map_2 | 0x20   | 32    | W      | Data signal of atmospheric_map   |                                                                      |
+| s_axi_control | transmission_1    | 0x28   | 32    | W      | Data signal of transmission      |                                                                      |
+| s_axi_control | transmission_2    | 0x2c   | 32    | W      | Data signal of transmission      |                                                                      |
+| s_axi_control | output_r_1        | 0x34   | 32    | W      | Data signal of output_r          |                                                                      |
+| s_axi_control | output_r_2        | 0x38   | 32    | W      | Data signal of output_r          |                                                                      |
+| s_axi_control | width             | 0x40   | 32    | W      | Data signal of width             |                                                                      |
+| s_axi_control | height            | 0x48   | 32    | W      | Data signal of height            |                                                                      |
+| s_axi_control | mode              | 0x50   | 32    | W      | Data signal of mode              |                                                                      |
+| s_axi_control | a_far_r           | 0x58   | 32    | W      | Data signal of a_far_r           |                                                                      |
+| s_axi_control | a_far_g           | 0x60   | 32    | W      | Data signal of a_far_g           |                                                                      |
+| s_axi_control | a_far_b           | 0x68   | 32    | W      | Data signal of a_far_b           |                                                                      |
+| s_axi_control | a_near_r          | 0x70   | 32    | W      | Data signal of a_near_r          |                                                                      |
+| s_axi_control | a_near_g          | 0x78   | 32    | W      | Data signal of a_near_g          |                                                                      |
+| s_axi_control | a_near_b          | 0x80   | 32    | W      | Data signal of a_near_b          |                                                                      |
+| s_axi_control | i_max             | 0x88   | 32    | W      | Data signal of i_max             |                                                                      |
+| s_axi_control | omega             | 0x90   | 32    | W      | Data signal of omega             |                                                                      |
+| s_axi_control | t_min             | 0x98   | 32    | W      | Data signal of t_min             |                                                                      |
+| s_axi_control | chroma_strength   | 0xa0   | 32    | W      | Data signal of chroma_strength   |                                                                      |
++---------------+-------------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++-----------------+-----------+---------------+
+| Argument        | Direction | Datatype      |
++-----------------+-----------+---------------+
+| rgb             | inout     | float const * |
+| atmospheric_map | inout     | float*        |
+| transmission    | inout     | float*        |
+| output          | inout     | float*        |
+| width           | in        | unsigned int  |
+| height          | in        | unsigned int  |
+| mode            | in        | unsigned int  |
+| a_far_r         | in        | float         |
+| a_far_g         | in        | float         |
+| a_far_b         | in        | float         |
+| a_near_r        | in        | float         |
+| a_near_g        | in        | float         |
+| a_near_b        | in        | float         |
+| i_max           | in        | float         |
+| omega           | in        | float         |
+| t_min           | in        | float         |
+| chroma_strength | in        | float         |
++-----------------+-----------+---------------+
+
+* SW-to-HW Mapping
++-----------------+---------------+-----------+----------+---------------------------------------------+
+| Argument        | HW Interface  | HW Type   | HW Usage | HW Info                                     |
++-----------------+---------------+-----------+----------+---------------------------------------------+
+| rgb             | m_axi_gmem    | interface |          | channel=0                                   |
+| rgb             | s_axi_control | register  | offset   | name=rgb_1 offset=0x10 range=32             |
+| rgb             | s_axi_control | register  | offset   | name=rgb_2 offset=0x14 range=32             |
+| atmospheric_map | m_axi_gmem    | interface |          | channel=0                                   |
+| atmospheric_map | s_axi_control | register  | offset   | name=atmospheric_map_1 offset=0x1c range=32 |
+| atmospheric_map | s_axi_control | register  | offset   | name=atmospheric_map_2 offset=0x20 range=32 |
+| transmission    | m_axi_gmem    | interface |          | channel=0                                   |
+| transmission    | s_axi_control | register  | offset   | name=transmission_1 offset=0x28 range=32    |
+| transmission    | s_axi_control | register  | offset   | name=transmission_2 offset=0x2c range=32    |
+| output          | m_axi_gmem    | interface |          | channel=0                                   |
+| output          | s_axi_control | register  | offset   | name=output_r_1 offset=0x34 range=32        |
+| output          | s_axi_control | register  | offset   | name=output_r_2 offset=0x38 range=32        |
+| width           | s_axi_control | register  |          | name=width offset=0x40 range=32             |
+| height          | s_axi_control | register  |          | name=height offset=0x48 range=32            |
+| mode            | s_axi_control | register  |          | name=mode offset=0x50 range=32              |
+| a_far_r         | s_axi_control | register  |          | name=a_far_r offset=0x58 range=32           |
+| a_far_g         | s_axi_control | register  |          | name=a_far_g offset=0x60 range=32           |
+| a_far_b         | s_axi_control | register  |          | name=a_far_b offset=0x68 range=32           |
+| a_near_r        | s_axi_control | register  |          | name=a_near_r offset=0x70 range=32          |
+| a_near_g        | s_axi_control | register  |          | name=a_near_g offset=0x78 range=32          |
+| a_near_b        | s_axi_control | register  |          | name=a_near_b offset=0x80 range=32          |
+| i_max           | s_axi_control | register  |          | name=i_max offset=0x88 range=32             |
+| omega           | s_axi_control | register  |          | name=omega offset=0x90 range=32             |
+| t_min           | s_axi_control | register  |          | name=t_min offset=0x98 range=32             |
+| chroma_strength | s_axi_control | register  |          | name=chroma_strength offset=0xa0 range=32   |
++-----------------+---------------+-----------+----------+---------------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+----------+-------+------------------+-------------------------------+
+| HW Interface | Direction | Length   | Width | Loop             | Loop Location                 |
++--------------+-----------+----------+-------+------------------+-------------------------------+
+| m_axi_gmem   | read      | variable | 32    | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  |
+| m_axi_gmem   | write     | variable | 32    | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |
++--------------+-----------+----------+-------+------------------+-------------------------------+
+
+* All M_AXI Variable Accesses
++--------------+-----------------+-------------------------------+-----------+--------------+----------+------------------+-------------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable        | Access Location               | Direction | Burst Status | Length   | Loop             | Loop Location                 | Resolution | Problem                                                                                                 |
++--------------+-----------------+-------------------------------+-----------+--------------+----------+------------------+-------------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| m_axi_gmem   |                 | src/e51_pixel_core.cpp:55:26  | write     | Fail         |          |                  |                               | 214-224    | Could not burst due to multiple potential writes to the same bundle in the same region.                 |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:57:29  | read      | Widen Fail   |          | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:57:29  | read      | Inferred     | variable | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  |            |                                                                                                         |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:58:29  | read      | Widen Fail   |          | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:58:29  | read      | Inferred     | variable | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  |            |                                                                                                         |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:59:29  | read      | Widen Fail   |          | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:59:29  | read      | Inferred     | variable | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  |            |                                                                                                         |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:83:40  | write     | Widen Fail   |          | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:83:40  | write     | Inferred     | variable | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  |            |                                                                                                         |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:84:40  | write     | Widen Fail   |          | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:84:40  | write     | Inferred     | variable | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  |            |                                                                                                         |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:85:40  | write     | Widen Fail   |          | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:85:40  | write     | Inferred     | variable | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  |            |                                                                                                         |
+| m_axi_gmem   | transmission    | src/e51_pixel_core.cpp:120:29 | write     | Widen Fail   |          | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | transmission    | src/e51_pixel_core.cpp:120:29 | write     | Inferred     | variable | VITIS_LOOP_55_1  | src/e51_pixel_core.cpp:55:26  |            |                                                                                                         |
+| m_axi_gmem   |                 | src/e51_pixel_core.cpp:123:27 | read      | Fail         |          |                  |                               | 214-224    | Could not burst due to multiple potential reads to the same bundle in the same region.                  |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:125:29 | read      | Widen Fail   |          | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:125:29 | read      | Inferred     | variable | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |            |                                                                                                         |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:126:29 | read      | Widen Fail   |          | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:126:29 | read      | Inferred     | variable | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |            |                                                                                                         |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:127:29 | read      | Widen Fail   |          | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | rgb             | src/e51_pixel_core.cpp:127:29 | read      | Inferred     | variable | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |            |                                                                                                         |
+| m_axi_gmem   | transmission    | src/e51_pixel_core.cpp:128:32 | read      | Widen Fail   |          | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | transmission    | src/e51_pixel_core.cpp:128:32 | read      | Inferred     | variable | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |            |                                                                                                         |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:131:40 | read      | Widen Fail   |          | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:131:40 | read      | Inferred     | variable | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |            |                                                                                                         |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:133:40 | read      | Widen Fail   |          | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:133:40 | read      | Inferred     | variable | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |            |                                                                                                         |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:135:40 | read      | Widen Fail   |          | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | atmospheric_map | src/e51_pixel_core.cpp:135:40 | read      | Inferred     | variable | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |            |                                                                                                         |
+| m_axi_gmem   | output          | src/e51_pixel_core.cpp:153:31 | write     | Widen Fail   |          | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | output          | src/e51_pixel_core.cpp:153:31 | write     | Inferred     | variable | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |            |                                                                                                         |
+| m_axi_gmem   | output          | src/e51_pixel_core.cpp:154:31 | write     | Widen Fail   |          | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | output          | src/e51_pixel_core.cpp:154:31 | write     | Inferred     | variable | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |            |                                                                                                         |
+| m_axi_gmem   | output          | src/e51_pixel_core.cpp:155:31 | write     | Widen Fail   |          | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | output          | src/e51_pixel_core.cpp:155:31 | write     | Inferred     | variable | VITIS_LOOP_123_2 | src/e51_pixel_core.cpp:123:27 |            |                                                                                                         |
++--------------+-----------------+-------------------------------+-----------+--------------+----------+------------------+-------------------------------+------------+---------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++---------------------------------------------+-----+--------+----------------+---------+-----------+---------+
+| Name                                        | DSP | Pragma | Variable       | Op      | Impl      | Latency |
++---------------------------------------------+-----+--------+----------------+---------+-----------+---------+
+| + e51_pixel_core                            | 20  |        |                |         |           |         |
+|   faddfsub_32ns_32ns_32_5_full_dsp_1_U50    |     |        | a_near_g_read  | adapter | s_axilite | 0       |
+|   fdiv_32ns_32ns_32_12_no_dsp_1_U57         |     |        | a_near_r_read  | adapter | s_axilite | 0       |
+|   fcmp_32ns_32ns_1_2_no_dsp_1_U51           |     |        | output_r_read  | adapter | s_axilite | 0       |
+|   mul_32s_32s_32_1_1_U52                    | 3   |        | pixel_count    | mul     | auto      | 0       |
+|   faddfsub_32ns_32ns_32_5_full_dsp_1_U50    | 2   |        | sub1           | fsub    | fulldsp   | 4       |
+|   fmul_32ns_32ns_32_4_max_dsp_1_U56         |     |        | icmp_ln123     | setne   | auto      | 0       |
+|   sub_ln123_fu_395_p2                       |     |        | sub_ln123      | sub     | fabric    | 0       |
+|   empty_37_fu_401_p3                        |     |        | empty_37       | select  | auto_sel  | 0       |
+|   fdiv_32ns_32ns_32_12_no_dsp_1_U57         |     |        | empty_39       | adapter | m_axi     | 0       |
+|   icmp_ln65_fu_492_p2                       |     |        | icmp_ln65      | setne   | auto      | 0       |
+|   icmp_ln65_1_fu_498_p2                     |     |        | icmp_ln65_1    | seteq   | auto      | 0       |
+|   or_ln65_fu_504_p2                         |     |        | or_ln65        | or      | auto      | 0       |
+|   fcmp_32ns_32ns_1_2_no_dsp_1_U51           |     |        | tmp_2          | fcmp    | auto      | 1       |
+|   and_ln65_fu_511_p2                        |     |        | and_ln65       | and     | auto      | 0       |
+|   fcmp_32ns_32ns_1_2_no_dsp_1_U51           |     |        | icmp_ln55      | setne   | auto      | 0       |
+|   sub_ln55_fu_446_p2                        |     |        | sub_ln55       | sub     | fabric    | 0       |
+|   empty_fu_452_p3                           |     |        | empty          | select  | auto_sel  | 0       |
+|  + e51_pixel_core_Pipeline_VITIS_LOOP_123_2 | 2   |        |                |         |           |         |
+|    icmp_ln123_fu_275_p2                     |     |        | icmp_ln123     | seteq   | auto      | 0       |
+|    add_ln123_fu_281_p2                      |     |        | add_ln123      | add     | fabric    | 0       |
+|    sub_ln125_fu_303_p2                      |     |        | sub_ln125      | sub     | fabric    | 0       |
+|    add_ln125_fu_388_p2                      |     |        | add_ln125      | add     | fabric    | 0       |
+|    add_ln125_1_fu_427_p2                    |     |        | add_ln125_1    | add     | fabric    | 0       |
+|    add_ln125_2_fu_313_p2                    |     |        | add_ln125_2    | add     | fabric    | 0       |
+|    add_ln125_3_fu_397_p2                    |     |        | add_ln125_3    | add     | fabric    | 0       |
+|    add_ln125_4_fu_436_p2                    |     |        | add_ln125_4    | add     | fabric    | 0       |
+|    add_ln128_fu_329_p2                      |     |        | add_ln128      | add     | fabric    | 0       |
+|    icmp_ln129_fu_500_p2                     |     |        | icmp_ln129     | setne   | auto      | 0       |
+|    icmp_ln129_1_fu_505_p2                   |     |        | icmp_ln129_1   | seteq   | auto      | 0       |
+|    or_ln129_fu_510_p2                       |     |        | or_ln129       | or      | auto      | 0       |
+|    icmp_ln129_2_fu_355_p2                   |     |        | icmp_ln129_2   | setne   | auto      | 0       |
+|    icmp_ln129_3_fu_361_p2                   |     |        | icmp_ln129_3   | seteq   | auto      | 0       |
+|    or_ln129_1_fu_514_p2                     |     |        | or_ln129_1     | or      | auto      | 0       |
+|    and_ln129_fu_518_p2                      |     |        | and_ln129      | and     | auto      | 0       |
+|    and_ln129_1_fu_524_p2                    |     |        | and_ln129_1    | and     | auto      | 0       |
+|    t_fu_530_p3                              |     |        | t              | select  | auto_sel  | 0       |
+|    add_ln131_fu_367_p2                      |     |        | add_ln131      | add     | fabric    | 0       |
+|    add_ln131_1_fu_412_p2                    |     |        | add_ln131_1    | add     | fabric    | 0       |
+|    add_ln131_2_fu_451_p2                    |     |        | add_ln131_2    | add     | fabric    | 0       |
+|    icmp_ln137_fu_568_p2                     |     |        | icmp_ln137     | setne   | auto      | 0       |
+|    icmp_ln137_1_fu_574_p2                   |     |        | icmp_ln137_1   | seteq   | auto      | 0       |
+|    or_ln137_1_fu_580_p2                     |     |        | or_ln137_1     | or      | auto      | 0       |
+|    and_ln137_fu_586_p2                      |     |        | and_ln137      | and     | auto      | 0       |
+|    and_ln137_1_fu_592_p2                    |     |        | and_ln137_1    | and     | auto      | 0       |
+|    select_ln137_fu_598_p3                   |     |        | select_ln137   | select  | auto_sel  | 0       |
+|    or_ln137_fu_606_p2                       |     |        | or_ln137       | or      | auto      | 0       |
+|    j_r_fu_612_p3                            |     |        | j_r            | select  | auto_sel  | 0       |
+|    icmp_ln138_fu_636_p2                     |     |        | icmp_ln138     | setne   | auto      | 0       |
+|    icmp_ln138_1_fu_642_p2                   |     |        | icmp_ln138_1   | seteq   | auto      | 0       |
+|    or_ln138_1_fu_648_p2                     |     |        | or_ln138_1     | or      | auto      | 0       |
+|    and_ln138_fu_654_p2                      |     |        | and_ln138      | and     | auto      | 0       |
+|    and_ln138_1_fu_660_p2                    |     |        | and_ln138_1    | and     | auto      | 0       |
+|    select_ln138_fu_666_p3                   |     |        | select_ln138   | select  | auto_sel  | 0       |
+|    or_ln138_fu_674_p2                       |     |        | or_ln138       | or      | auto      | 0       |
+|    j_g_fu_680_p3                            |     |        | j_g            | select  | auto_sel  | 0       |
+|    icmp_ln139_fu_705_p2                     |     |        | icmp_ln139     | setne   | auto      | 0       |
+|    icmp_ln139_1_fu_711_p2                   |     |        | icmp_ln139_1   | seteq   | auto      | 0       |
+|    or_ln139_1_fu_717_p2                     |     |        | or_ln139_1     | or      | auto      | 0       |
+|    and_ln139_fu_723_p2                      |     |        | and_ln139      | and     | auto      | 0       |
+|    and_ln139_1_fu_729_p2                    |     |        | and_ln139_1    | and     | auto      | 0       |
+|    select_ln139_fu_735_p3                   |     |        | select_ln139   | select  | auto_sel  | 0       |
+|    or_ln139_fu_743_p2                       |     |        | or_ln139       | or      | auto      | 0       |
+|    j_b_fu_749_p3                            |     |        | j_b            | select  | auto_sel  | 0       |
+|    faddfsub_32ns_32ns_32_5_full_dsp_1_U4    | 2   |        | sub5           | fsub    | fulldsp   | 4       |
+|    faddfsub_32ns_32ns_32_5_full_dsp_1_U4    | 2   |        | sub9           | fsub    | fulldsp   | 4       |
+|    faddfsub_32ns_32ns_32_5_full_dsp_1_U4    | 2   |        | c_b            | fsub    | fulldsp   | 4       |
+|    faddfsub_32ns_32ns_32_5_full_dsp_1_U4    | 2   |        | out_g          | fsub    | fulldsp   | 4       |
+|    icmp_ln153_fu_775_p2                     |     |        | icmp_ln153     | setne   | auto      | 0       |
+|    icmp_ln153_1_fu_781_p2                   |     |        | icmp_ln153_1   | seteq   | auto      | 0       |
+|    or_ln153_fu_787_p2                       |     |        | or_ln153       | or      | auto      | 0       |
+|    and_ln153_fu_793_p2                      |     |        | and_ln153      | and     | auto      | 0       |
+|    and_ln153_1_fu_799_p2                    |     |        | and_ln153_1    | and     | auto      | 0       |
+|    icmp_ln154_fu_845_p2                     |     |        | icmp_ln154     | setne   | auto      | 0       |
+|    icmp_ln154_1_fu_851_p2                   |     |        | icmp_ln154_1   | seteq   | auto      | 0       |
+|    or_ln154_fu_857_p2                       |     |        | or_ln154       | or      | auto      | 0       |
+|    and_ln154_fu_863_p2                      |     |        | and_ln154      | and     | auto      | 0       |
+|    and_ln154_1_fu_868_p2                    |     |        | and_ln154_1    | and     | auto      | 0       |
+|    icmp_ln155_fu_919_p2                     |     |        | icmp_ln155     | setne   | auto      | 0       |
+|    icmp_ln155_1_fu_925_p2                   |     |        | icmp_ln155_1   | seteq   | auto      | 0       |
+|    or_ln155_fu_931_p2                       |     |        | or_ln155       | or      | auto      | 0       |
+|    and_ln155_fu_937_p2                      |     |        | and_ln155      | and     | auto      | 0       |
+|    and_ln155_1_fu_942_p2                    |     |        | and_ln155_1    | and     | auto      | 0       |
+|    select_ln123_fu_805_p3                   |     |        | select_ln123   | select  | auto_sel  | 0       |
+|    or_ln123_fu_813_p2                       |     |        | or_ln123       | or      | auto      | 0       |
+|    select_ln123_1_fu_819_p3                 |     |        | select_ln123_1 | select  | auto_sel  | 0       |
+|    select_ln123_2_fu_874_p3                 |     |        | select_ln123_2 | select  | auto_sel  | 0       |
+|    or_ln123_1_fu_882_p2                     |     |        | or_ln123_1     | or      | auto      | 0       |
+|    select_ln123_3_fu_888_p3                 |     |        | select_ln123_3 | select  | auto_sel  | 0       |
+|    select_ln123_4_fu_948_p3                 |     |        | select_ln123_4 | select  | auto_sel  | 0       |
+|    or_ln123_2_fu_956_p2                     |     |        | or_ln123_2     | or      | auto      | 0       |
+|    select_ln123_5_fu_962_p3                 |     |        | select_ln123_5 | select  | auto_sel  | 0       |
+|  + e51_pixel_core_Pipeline_VITIS_LOOP_55_1  | 3   |        |                |         |           |         |
+|    icmp_ln55_fu_414_p2                      |     |        | icmp_ln55      | seteq   | auto      | 0       |
+|    add_ln55_fu_420_p2                       |     |        | add_ln55       | add     | fabric    | 0       |
+|    sub_ln57_fu_878_p2                       |     |        | sub_ln57       | sub     | fabric    | 0       |
+|    icmp_ln69_fu_678_p2                      |     |        | icmp_ln69      | setne   | auto      | 0       |
+|    icmp_ln69_1_fu_684_p2                    |     |        | icmp_ln69_1    | seteq   | auto      | 0       |
+|    or_ln69_fu_690_p2                        |     |        | or_ln69        | or      | auto      | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U32          |     |        | tmp_5          | fcmp    | auto      | 1       |
+|    and_ln69_fu_696_p2                       |     |        | and_ln69       | and     | auto      | 0       |
+|    and_ln69_1_fu_701_p2                     |     |        | and_ln69_1     | and     | auto      | 0       |
+|    or_ln65_fu_707_p2                        |     |        | or_ln65        | or      | auto      | 0       |
+|    icmp_ln75_fu_814_p2                      |     |        | icmp_ln75      | setne   | auto      | 0       |
+|    icmp_ln75_1_fu_820_p2                    |     |        | icmp_ln75_1    | seteq   | auto      | 0       |
+|    or_ln75_1_fu_826_p2                      |     |        | or_ln75_1      | or      | auto      | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U32          |     |        | tmp_1          | fcmp    | auto      | 1       |
+|    and_ln75_fu_832_p2                       |     |        | and_ln75       | and     | auto      | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U33          |     |        | tmp_2          | fcmp    | auto      | 1       |
+|    and_ln75_1_fu_838_p2                     |     |        | and_ln75_1     | and     | auto      | 0       |
+|    select_ln75_fu_844_p3                    |     |        | select_ln75    | select  | auto_sel  | 0       |
+|    or_ln75_fu_852_p2                        |     |        | or_ln75        | or      | auto      | 0       |
+|    eta_2_fu_858_p3                          |     |        | eta_2          | select  | auto_sel  | 0       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U27        | 3   |        | mul5           | fmul    | maxdsp    | 3       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U27        | 3   |        | mul7           | fmul    | maxdsp    | 3       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U27        | 3   |        | mul8           | fmul    | maxdsp    | 3       |
+|    add_ln88_fu_888_p2                       |     |        | add_ln88       | add     | fabric    | 0       |
+|    icmp_ln88_fu_983_p2                      |     |        | icmp_ln88      | setne   | auto      | 0       |
+|    icmp_ln88_1_fu_989_p2                    |     |        | icmp_ln88_1    | seteq   | auto      | 0       |
+|    or_ln88_fu_995_p2                        |     |        | or_ln88        | or      | auto      | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U32          |     |        | tmp_4          | fcmp    | auto      | 1       |
+|    and_ln88_fu_1001_p2                      |     |        | and_ln88       | and     | auto      | 0       |
+|    icmp_ln90_fu_1104_p2                     |     |        | icmp_ln90      | setne   | auto      | 0       |
+|    icmp_ln90_1_fu_1110_p2                   |     |        | icmp_ln90_1    | seteq   | auto      | 0       |
+|    or_ln90_fu_1116_p2                       |     |        | or_ln90        | or      | auto      | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U34          |     |        | tmp_7          | fcmp    | auto      | 1       |
+|    and_ln90_fu_1122_p2                      |     |        | and_ln90       | and     | auto      | 0       |
+|    min_ratio_fu_1128_p3                     |     |        | min_ratio      | select  | auto_sel  | 0       |
+|    icmp_ln94_fu_1021_p2                     |     |        | icmp_ln94      | setne   | auto      | 0       |
+|    icmp_ln94_1_fu_1027_p2                   |     |        | icmp_ln94_1    | seteq   | auto      | 0       |
+|    or_ln94_fu_1033_p2                       |     |        | or_ln94        | or      | auto      | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U33          |     |        | tmp_9          | fcmp    | auto      | 1       |
+|    and_ln94_fu_1039_p2                      |     |        | and_ln94       | and     | auto      | 0       |
+|    fdiv_32ns_32ns_32_12_no_dsp_1_U29        |     |        | q_1            | fdiv    | fabric    | 11      |
+|    icmp_ln96_fu_1172_p2                     |     |        | icmp_ln96      | setne   | auto      | 0       |
+|    icmp_ln96_1_fu_1178_p2                   |     |        | icmp_ln96_1    | seteq   | auto      | 0       |
+|    or_ln96_fu_1184_p2                       |     |        | or_ln96        | or      | auto      | 0       |
+|    icmp_ln96_2_fu_1190_p2                   |     |        | icmp_ln96_2    | setne   | auto      | 0       |
+|    icmp_ln96_3_fu_1196_p2                   |     |        | icmp_ln96_3    | seteq   | auto      | 0       |
+|    or_ln96_1_fu_1202_p2                     |     |        | or_ln96_1      | or      | auto      | 0       |
+|    and_ln96_fu_1208_p2                      |     |        | and_ln96       | and     | auto      | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U34          |     |        | tmp_12         | fcmp    | auto      | 1       |
+|    and_ln96_1_fu_1214_p2                    |     |        | and_ln96_1     | and     | auto      | 0       |
+|    min_ratio_4_fu_1220_p3                   |     |        | min_ratio_4    | select  | auto_sel  | 0       |
+|    icmp_ln100_fu_1063_p2                    |     |        | icmp_ln100     | setne   | auto      | 0       |
+|    icmp_ln100_1_fu_1069_p2                  |     |        | icmp_ln100_1   | seteq   | auto      | 0       |
+|    or_ln100_fu_1075_p2                      |     |        | or_ln100       | or      | auto      | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U34          |     |        | tmp_14         | fcmp    | auto      | 1       |
+|    and_ln100_fu_1081_p2                     |     |        | and_ln100      | and     | auto      | 0       |
+|    icmp_ln102_fu_1263_p2                    |     |        | icmp_ln102     | setne   | auto      | 0       |
+|    icmp_ln102_1_fu_1269_p2                  |     |        | icmp_ln102_1   | seteq   | auto      | 0       |
+|    or_ln102_fu_1275_p2                      |     |        | or_ln102       | or      | auto      | 0       |
+|    icmp_ln102_2_fu_1281_p2                  |     |        | icmp_ln102_2   | setne   | auto      | 0       |
+|    icmp_ln102_3_fu_1287_p2                  |     |        | icmp_ln102_3   | seteq   | auto      | 0       |
+|    or_ln102_1_fu_1293_p2                    |     |        | or_ln102_1     | or      | auto      | 0       |
+|    and_ln102_fu_1299_p2                     |     |        | and_ln102      | and     | auto      | 0       |
+|    and_ln102_1_fu_1305_p2                   |     |        | and_ln102_1    | and     | auto      | 0       |
+|    min_ratio_5_fu_1311_p3                   |     |        | min_ratio_5    | select  | auto_sel  | 0       |
+|    grp_fu_388_p2                            |     |        | icmp_ln107     | setne   | auto      | 0       |
+|    icmp_ln107_1_fu_446_p2                   |     |        | icmp_ln107_1   | seteq   | auto      | 0       |
+|    or_ln107_fu_463_p2                       |     |        | or_ln107       | or      | auto      | 0       |
+|    grp_fu_388_p2                            |     |        | icmp_ln107_2   | setne   | auto      | 0       |
+|    icmp_ln107_3_fu_467_p2                   |     |        | icmp_ln107_3   | seteq   | auto      | 0       |
+|    or_ln107_1_fu_473_p2                     |     |        | or_ln107_1     | or      | auto      | 0       |
+|    and_ln107_fu_479_p2                      |     |        | and_ln107      | and     | auto      | 0       |
+|    and_ln107_1_fu_506_p2                    |     |        | and_ln107_1    | and     | auto      | 0       |
+|    c_min_fu_510_p3                          |     |        | c_min          | select  | auto_sel  | 0       |
+|    icmp_ln108_fu_545_p2                     |     |        | icmp_ln108     | setne   | auto      | 0       |
+|    icmp_ln108_1_fu_551_p2                   |     |        | icmp_ln108_1   | seteq   | auto      | 0       |
+|    or_ln108_fu_557_p2                       |     |        | or_ln108       | or      | auto      | 0       |
+|    grp_fu_388_p2                            |     |        | icmp_ln108_2   | setne   | auto      | 0       |
+|    icmp_ln108_3_fu_494_p2                   |     |        | icmp_ln108_3   | seteq   | auto      | 0       |
+|    or_ln108_1_fu_500_p2                     |     |        | or_ln108_1     | or      | auto      | 0       |
+|    and_ln108_fu_563_p2                      |     |        | and_ln108      | and     | auto      | 0       |
+|    and_ln108_1_fu_568_p2                    |     |        | and_ln108_1    | and     | auto      | 0       |
+|    c_min_1_fu_574_p3                        |     |        | c_min_1        | select  | auto_sel  | 0       |
+|    and_ln109_fu_517_p2                      |     |        | and_ln109      | and     | auto      | 0       |
+|    c_max_fu_521_p3                          |     |        | c_max          | select  | auto_sel  | 0       |
+|    icmp_ln110_fu_597_p2                     |     |        | icmp_ln110     | setne   | auto      | 0       |
+|    icmp_ln110_1_fu_603_p2                   |     |        | icmp_ln110_1   | seteq   | auto      | 0       |
+|    or_ln110_fu_609_p2                       |     |        | or_ln110       | or      | auto      | 0       |
+|    and_ln110_fu_615_p2                      |     |        | and_ln110      | and     | auto      | 0       |
+|    and_ln110_1_fu_620_p2                    |     |        | and_ln110_1    | and     | auto      | 0       |
+|    c_max_1_fu_626_p3                        |     |        | c_max_1        | select  | auto_sel  | 0       |
+|    icmp_ln112_fu_649_p2                     |     |        | icmp_ln112     | setne   | auto      | 0       |
+|    icmp_ln112_1_fu_655_p2                   |     |        | icmp_ln112_1   | seteq   | auto      | 0       |
+|    or_ln112_fu_712_p2                       |     |        | or_ln112       | or      | auto      | 0       |
+|    and_ln112_fu_716_p2                      |     |        | and_ln112      | and     | auto      | 0       |
+|    ratio_fu_721_p3                          |     |        | ratio          | select  | auto_sel  | 0       |
+|    icmp_ln113_fu_747_p2                     |     |        | icmp_ln113     | setne   | auto      | 0       |
+|    icmp_ln113_1_fu_753_p2                   |     |        | icmp_ln113_1   | seteq   | auto      | 0       |
+|    or_ln113_1_fu_759_p2                     |     |        | or_ln113_1     | or      | auto      | 0       |
+|    and_ln113_fu_765_p2                      |     |        | and_ln113      | and     | auto      | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U33          |     |        | tmp_31         | fcmp    | auto      | 1       |
+|    and_ln113_1_fu_770_p2                    |     |        | and_ln113_1    | and     | auto      | 0       |
+|    select_ln113_fu_776_p3                   |     |        | select_ln113   | select  | auto_sel  | 0       |
+|    or_ln113_fu_784_p2                       |     |        | or_ln113       | or      | auto      | 0       |
+|    ratio_1_fu_790_p3                        |     |        | ratio_1        | select  | auto_sel  | 0       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U27        | 3   |        | mul10          | fmul    | maxdsp    | 3       |
+|    icmp_ln119_fu_1335_p2                    |     |        | icmp_ln119     | setne   | auto      | 0       |
+|    icmp_ln119_1_fu_1341_p2                  |     |        | icmp_ln119_1   | seteq   | auto      | 0       |
+|    or_ln119_fu_1347_p2                      |     |        | or_ln119       | or      | auto      | 0       |
+|    and_ln119_fu_1353_p2                     |     |        | and_ln119      | and     | auto      | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U32          |     |        | tmp_34         | fcmp    | auto      | 1       |
+|    and_ln119_1_fu_1359_p2                   |     |        | and_ln119_1    | and     | auto      | 0       |
+|    select_ln120_fu_1365_p3                  |     |        | select_ln120   | select  | auto_sel  | 0       |
+|    or_ln120_fu_1373_p2                      |     |        | or_ln120       | or      | auto      | 0       |
+|    select_ln120_1_fu_1379_p3                |     |        | select_ln120_1 | select  | auto_sel  | 0       |
+|    add_ln120_fu_945_p2                      |     |        | add_ln120      | add     | fabric    | 0       |
++---------------------------------------------+-----+--------+----------------+---------+-----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name              | Usage     | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                   |           |           |      |      |        |          |      |         | Banks            |
++-------------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| + e51_pixel_core  |           |           | 4    | 0    |        |          |      |         |                  |
+|   control_s_axi_U | interface | s_axilite |      |      |        |          |      |         |                  |
+|   gmem_m_axi_U    | interface | m_axi     | 4    |      |        |          |      |         |                  |
++-------------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------+--------------------------------------------------------------------------------------------------------+------------------------------------------------+
+| Type      | Options                                                                                                | Location                                       |
++-----------+--------------------------------------------------------------------------------------------------------+------------------------------------------------+
+| INTERFACE | m_axi port=rgb bundle=gmem offset=slave max_read_burst_length=64 max_write_burst_length=64             | in e51_pixel_core (src/e51_pixel_core.cpp:25)  |
+| INTERFACE | m_axi port=atmospheric_map bundle=gmem offset=slave max_read_burst_length=64 max_write_burst_length=64 | in e51_pixel_core (src/e51_pixel_core.cpp:26)  |
+| INTERFACE | m_axi port=transmission bundle=gmem offset=slave max_read_burst_length=64 max_write_burst_length=64    | in e51_pixel_core (src/e51_pixel_core.cpp:27)  |
+| INTERFACE | m_axi port=output bundle=gmem offset=slave max_read_burst_length=64 max_write_burst_length=64          | in e51_pixel_core (src/e51_pixel_core.cpp:28)  |
+| INTERFACE | s_axilite port=rgb bundle=control                                                                      | in e51_pixel_core (src/e51_pixel_core.cpp:30)  |
+| INTERFACE | s_axilite port=atmospheric_map bundle=control                                                          | in e51_pixel_core (src/e51_pixel_core.cpp:31)  |
+| INTERFACE | s_axilite port=transmission bundle=control                                                             | in e51_pixel_core (src/e51_pixel_core.cpp:32)  |
+| INTERFACE | s_axilite port=output bundle=control                                                                   | in e51_pixel_core (src/e51_pixel_core.cpp:33)  |
+| INTERFACE | s_axilite port=width bundle=control                                                                    | in e51_pixel_core (src/e51_pixel_core.cpp:34)  |
+| INTERFACE | s_axilite port=height bundle=control                                                                   | in e51_pixel_core (src/e51_pixel_core.cpp:35)  |
+| INTERFACE | s_axilite port=mode bundle=control                                                                     | in e51_pixel_core (src/e51_pixel_core.cpp:36)  |
+| INTERFACE | s_axilite port=a_far_r bundle=control                                                                  | in e51_pixel_core (src/e51_pixel_core.cpp:37)  |
+| INTERFACE | s_axilite port=a_far_g bundle=control                                                                  | in e51_pixel_core (src/e51_pixel_core.cpp:38)  |
+| INTERFACE | s_axilite port=a_far_b bundle=control                                                                  | in e51_pixel_core (src/e51_pixel_core.cpp:39)  |
+| INTERFACE | s_axilite port=a_near_r bundle=control                                                                 | in e51_pixel_core (src/e51_pixel_core.cpp:40)  |
+| INTERFACE | s_axilite port=a_near_g bundle=control                                                                 | in e51_pixel_core (src/e51_pixel_core.cpp:41)  |
+| INTERFACE | s_axilite port=a_near_b bundle=control                                                                 | in e51_pixel_core (src/e51_pixel_core.cpp:42)  |
+| INTERFACE | s_axilite port=i_max bundle=control                                                                    | in e51_pixel_core (src/e51_pixel_core.cpp:43)  |
+| INTERFACE | s_axilite port=omega bundle=control                                                                    | in e51_pixel_core (src/e51_pixel_core.cpp:44)  |
+| INTERFACE | s_axilite port=t_min bundle=control                                                                    | in e51_pixel_core (src/e51_pixel_core.cpp:45)  |
+| INTERFACE | s_axilite port=chroma_strength bundle=control                                                          | in e51_pixel_core (src/e51_pixel_core.cpp:46)  |
+| INTERFACE | s_axilite port=return bundle=control                                                                   | in e51_pixel_core (src/e51_pixel_core.cpp:47)  |
+| PIPELINE  | ii=1                                                                                                   | in e51_pixel_core (src/e51_pixel_core.cpp:56)  |
+| PIPELINE  | ii=1                                                                                                   | in e51_pixel_core (src/e51_pixel_core.cpp:124) |
++-----------+--------------------------------------------------------------------------------------------------------+------------------------------------------------+
+
+
